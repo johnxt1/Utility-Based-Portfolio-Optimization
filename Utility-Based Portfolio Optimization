@@ -1,0 +1,46 @@
+import numpy as np
+
+# --- User Inputs ---
+V0 = float(input("Initial wealth V0: "))
+S0 = float(input("Risky asset price S0: "))
+B0 = float(input("Risk-free asset price B0: "))
+B1 = float(input("Risk-free asset price B1: "))
+
+S_down = float(input("Risky price DOWN: "))
+S_mid  = float(input("Risky price MIDDLE: "))
+S_up   = float(input("Risky price UP: "))
+
+p_down = float(input("Prob DOWN: "))
+p_mid  = float(input("Prob MIDDLE: "))
+p_up   = float(input("Prob UP: "))
+
+# --- Utility choice ---
+print("1 - Log, 2 - Quadratic, 3 - Exponential")
+choice = int(input("Choose utility: "))
+if choice in [2, 3]:
+    a = float(input("Risk aversion a: "))
+
+# --- Terminal wealth ---
+def terminal_wealth(w):
+    R_risky = np.array([S_down/S0, S_mid/S0, S_up/S0])
+    R_rf = B1/B0
+    return V0 * (w * R_risky + (1 - w) * R_rf)
+
+# --- Utility function ---
+def utility(V1):
+    if choice == 1:
+        return np.log(V1)
+    if choice == 2:
+        # Corrected quadratic utility
+        return V1 - 0.5 * a * V1**2
+    if choice == 3:
+        # Exponential utility
+        return -np.exp(-a * V1)
+
+# --- Expected utility ---
+def expected_utility(w):
+    V1 = terminal_wealth(w)
+    return np.sum(np.array([p_down, p_mid, p_up]) * utility(V1))
+
+
+
