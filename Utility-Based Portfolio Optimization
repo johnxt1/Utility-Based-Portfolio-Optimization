@@ -28,7 +28,8 @@ if choice in [2, 3]:
 def terminal_wealth(w):
     R_risky = np.array([S_down/S0, S_mid/S0, S_up/S0])
     R_rf = B1/B0
-    return V0 * (w * R_risky + (1 - w) * R_rf)
+    V1= V0 * (w * R_risky + (1 - w) * R_rf)
+    return V1
 
 # -- Utility function --
 def utility(V1):
