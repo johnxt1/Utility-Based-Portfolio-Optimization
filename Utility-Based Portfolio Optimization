@@ -14,6 +14,10 @@ p_down = float(input("Prob DOWN: "))
 p_mid  = float(input("Prob MIDDLE: "))
 p_up   = float(input("Prob UP: "))
 
+# -- Check probabilities sum to 1 --
+if not np.isclose(p_down + p_mid + p_up, 1.0):
+    raise ValueError("Probabilities must sum to 1")
+
 # -- Utility choice --
 print("1 - Log, 2 - Quadratic, 3 - Exponential")
 choice = int(input("Choose utility: "))
